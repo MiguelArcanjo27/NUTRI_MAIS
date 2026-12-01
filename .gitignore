@@ -1,0 +1,12 @@
+# Variáveis de ambiente
+.env
+.env.*
+
+# Permite manter um modelo de configuração
+!.env.example
+
+# Dependências PHP
+/backend/vendor/
+
+# Dependências Vue
+/frontend/node_modules/
