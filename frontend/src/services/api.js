@@ -1,21 +1,45 @@
 // Ajuste a URL base se seu back-end rodar em outro endereço/porta
 const BASE_URL = 'http://localhost:8000/api'
 
+
 async function chamar(caminho, opcoes = {}) {
   const resposta = await fetch(`${BASE_URL}${caminho}`, {
-    credentials: 'include', // envia o cookie de sessão do PHP
-    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    headers: {
+      'Content-Type': 'application/json',
+      ...opcoes.headers,
+    },
     ...opcoes,
   })
 
-  const dados = await resposta.json()
+  // Lê primeiro como texto para identificar respostas vazias
+  const texto = await resposta.text()
+
+  let dados
+
+  try {
+    dados = texto ? JSON.parse(texto) : null
+  } catch (erro) {
+    console.error('Resposta inválida do PHP:', texto)
+
+    throw new Error(
+      `O servidor retornou uma resposta inválida. Status: ${resposta.status}. Verifique o backend.`
+    )
+  }
 
   if (!resposta.ok) {
-    throw new Error(dados.erro || 'Erro na requisição')
+    throw new Error(
+      dados?.erro || `Erro na requisição. Status: ${resposta.status}`
+    )
+  }
+
+  if (dados === null) {
+    throw new Error('O servidor retornou uma resposta vazia.')
   }
 
   return dados
 }
+
 
 export const api = {
   login: (email, senha) =>

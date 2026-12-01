@@ -7,6 +7,7 @@ import DietaView from '../views/DietaView.vue'
 import TreinoView from '../views/TreinoView.vue'
 import EvolucaoView from '../views/EvolucaoView.vue'
 import ProfissionaisView from '../views/ProfissionaisView.vue'
+import VinculosView from '../views/VinculosView.vue'
 
 const routes = [
   { path: '/', redirect: '/login' },
@@ -16,6 +17,7 @@ const routes = [
   { path: '/treino', name: 'treino', component: TreinoView, meta: { requiresAuth: true } },
   { path: '/evolucao', name: 'evolucao', component: EvolucaoView, meta: { requiresAuth: true } },
   { path: '/profissionais', name: 'profissionais', component: ProfissionaisView, meta: { requiresAuth: true } },
+  { path: '/vinculos', name: 'vinculos', component: VinculosView, meta: { requiresAuth: true } },
 ]
 
 const router = createRouter({

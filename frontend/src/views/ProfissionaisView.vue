@@ -4,6 +4,7 @@
   <div class="container">
     <h1>Profissionais da Área</h1>
     <p class="subtitle">Cadastre e encontre nutricionistas e personal trainers</p>
+    <router-link to="/vinculos" class="btn-vinculos">Ir para meus vínculos →</router-link>
 
     <div v-if="mensagem" class="alert">{{ mensagem }}</div>
 
@@ -102,6 +103,19 @@ onMounted(carregar)
   color: var(--text);
   font-family: Inter, system-ui, -apple-system, sans-serif;
 }
+
+.btn-vinculos {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 10px 18px;
+  background: var(--green, #7ED957);
+  color: #06120a;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  border-radius: 8px;
+}
+.btn-vinculos:hover { filter: brightness(0.9); }
 
 /* Brilhos ambientais */
 .background-glow {
