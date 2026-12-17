@@ -64,13 +64,13 @@ Confira algumas telas da aplicação Nutri+.
 
 Interface de autenticação com opções para entrar na plataforma ou criar uma nova conta.
 
-![Tela de Login do Nutri+](docs/images/login.png)
+![Tela de Login do Nutri+](docs/imagens/login.png)
 
 ### 📊 Dashboard
 
 Painel principal com resumo das atividades, indicadores de acompanhamento físico e informações sobre os treinos recentes.
 
-![Dashboard do Nutri+](docs/images/dashboard.png)
+![Dashboard do Nutri+](docs/imagens/dashboard.png)
 
 ## 🛠️ Tecnologias utilizadas
 
