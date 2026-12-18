@@ -1,4 +1,4 @@
-```vue
+
 <template>
   <div class="auth-wrapper">
     <!-- Elementos decorativos do fundo -->
@@ -260,6 +260,7 @@ async function fazerCadastro() {
   position: relative;
   isolation: isolate;
   min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
   display: flex;
   align-items: center;
@@ -275,7 +276,7 @@ async function fazerCadastro() {
   font-family: Inter, system-ui, -apple-system, sans-serif;
 }
 
-/* Brilhos ambientais */
+/* Brilhos ambientais animados */
 .background-glow {
   position: absolute;
   z-index: -1;
@@ -283,20 +284,45 @@ async function fazerCadastro() {
   height: 450px;
   border-radius: 50%;
   filter: blur(110px);
-  opacity: 0.17;
+  opacity: 0.20;
   pointer-events: none;
+  will-change: transform;
 }
 
 .glow-top {
-  top: -250px;
+  top: -180px;
   right: 8%;
   background: #8af45e;
+  animation: glowMovement 16s ease-in-out infinite alternate;
 }
 
 .glow-bottom {
-  bottom: -300px;
-  left: 25%;
+  bottom: -200px;
+  left: 15%;
   background: #178a51;
+  animation: glowMovement 20s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes glowMovement {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  25% {
+    transform: translate(90px, 50px) scale(1.2);
+  }
+
+  50% {
+    transform: translate(-50px, 100px) scale(0.9);
+  }
+
+  75% {
+    transform: translate(70px, -60px) scale(1.15);
+  }
+
+  100% {
+    transform: translate(-80px, 40px) scale(1);
+  }
 }
 
 /* Formas orgânicas decorativas */
@@ -604,7 +630,9 @@ form {
   background: var(--green);
 }
 
-/* Telas menores */
+/* =====================================
+   RESPONSIVIDADE - TABLETS
+===================================== */
 @media (max-width: 1050px) {
   .side-content {
     left: 4%;
@@ -620,45 +648,140 @@ form {
   }
 }
 
+/* =====================================
+   RESPONSIVIDADE - CELULARES
+===================================== */
 @media (max-width: 760px) {
   .auth-wrapper {
-    padding: 25px 18px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+    padding: 30px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
 
+  /* Esconde a apresentação lateral */
   .side-content {
     display: none;
   }
 
+  /* Centraliza o formulário */
   .auth-main {
-    max-width: 420px;
-    margin-left: 0;
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
   }
 
   .auth-card {
-    padding: 30px 22px 22px;
+    width: 100%;
+    padding: 30px 22px 25px;
+    border-radius: 20px;
+  }
+
+  .brand {
+    margin-bottom: 25px;
   }
 
   .brand h1 {
     font-size: 38px;
   }
 
+  .tabs {
+    margin-bottom: 25px;
+  }
+
+  .tabs button {
+    min-height: 48px;
+    font-size: 14px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .input-wrapper {
+    min-height: 54px;
+  }
+
+  .input-wrapper input {
+    font-size: 16px;
+  }
+
+  .btn-primary {
+    min-height: 54px;
+    font-size: 15px;
+  }
+
   .bottom-caption {
+    margin-top: 22px;
     font-size: 9px;
     letter-spacing: 1.2px;
+    flex-wrap: wrap;
   }
 }
 
+/* =====================================
+   CELULARES PEQUENOS
+===================================== */
 @media (max-width: 380px) {
   .auth-wrapper {
-    padding: 16px 12px;
+    padding: 22px 12px;
   }
 
   .auth-card {
-    padding: 26px 17px 20px;
+    padding: 25px 17px 22px;
   }
 
   .brand h1 {
     font-size: 34px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+  }
+
+  .bottom-caption {
+    font-size: 8px;
+    letter-spacing: 0.8px;
+  }
+}
+
+/* =====================================
+   CELULARES COM POUCA ALTURA
+===================================== */
+@media (max-height: 700px) and (max-width: 760px) {
+  .auth-wrapper {
+    align-items: flex-start;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .auth-main {
+    margin-top: auto;
+    margin-bottom: auto;
+  }
+
+  .brand {
+    margin-bottom: 18px;
+  }
+
+  .card-footer {
+    margin-top: 18px;
+  }
+
+  .bottom-caption {
+    margin-top: 18px;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .background-glow {
+    animation: none;
   }
 }
 </style>
