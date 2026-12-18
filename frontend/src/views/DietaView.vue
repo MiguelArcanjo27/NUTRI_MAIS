@@ -1,9 +1,10 @@
 <template>
   <NavBar />
   <div class="auth-wrapper">
-  <div class="container">
-    <h1>Cadastro de Dieta</h1>
-    <p class="subtitle">Registre suas refeições e acompanhe as calorias</p>
+    <div class="container">
+      <h1>Cadastro de Dieta</h1>
+      <p class="subtitle">Registre suas refeições e acompanhe as calorias</p>
+      <AtalhoEvolucao />
 
     <div v-if="mensagem" class="alert">{{ mensagem }}</div>
 
@@ -45,6 +46,8 @@
 import { onMounted, reactive, ref } from 'vue'
 import NavBar from './NavBar.vue'
 import { api } from '../services/api'
+import AtalhoEvolucao from './AtalhoEvolucao.vue'
+
 
 const dietas = ref([])
 const mensagem = ref('')

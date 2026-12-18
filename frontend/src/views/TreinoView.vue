@@ -1,9 +1,10 @@
 <template>
   <NavBar />
   <div class="auth-wrapper">
-  <div class="container">
-    <h1>Dados de Treino</h1>
-    <p class="subtitle">Registre seus treinos e associe a um profissional</p>
+    <div class="container">
+      <h1>Dados de Treino</h1>
+      <p class="subtitle">Registre seus treinos e associe a um profissional</p>
+      <AtalhoEvolucao />
 
     <div v-if="mensagem" class="alert">{{ mensagem }}</div>
 
@@ -60,6 +61,8 @@
 import { onMounted, reactive, ref } from 'vue'
 import NavBar from './NavBar.vue'
 import { api } from '../services/api'
+import AtalhoEvolucao from './AtalhoEvolucao.vue'
+
 
 const treinos = ref([])
 const profissionais = ref([])
